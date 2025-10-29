@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Color Palette Generator</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<style>
+body {
+  text-align: center;
+  background: #0f172a;
+  color: #fff;
+  font-family: sans-serif;
+}
+#palette {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin: 20px;
+}
+.color-box {
+  width: 100px;
+  height: 100px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: transform 0.3s;
+}
+.color-box:hover {
+  transform: scale(1.1);
+}
+</style>
+<body>
+  <h1>🎨 Color Palette Generator</h1>
+  <div id="palette"></div>
+  <button onclick="generatePalette()">Generate Palette</button>
+
+  <script src="script.js"></script>
+<script>
+function generatePalette() {
+  const palette = document.getElementById("palette");
+  palette.innerHTML = "";
+  for (let i = 0; i < 5; i++) {
+    const color = "#" + Math.floor(Math.random() * 16777215).toString(16);
+    const div = document.createElement("div");
+    div.className = "color-box";
+    div.style.background = color;
+    div.title = color;
+    div.onclick = () => {
+      navigator.clipboard.writeText(color);
+      alert(color + " copied!");
+    };
+    palette.appendChild(div);
+  }
+}
+generatePalette();
+</script>
+</body>
+</html>

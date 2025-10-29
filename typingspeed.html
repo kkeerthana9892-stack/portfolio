@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Typing Speed Test</title>
+  <style>
+    body {
+  background: #0f172a;
+  color: #fff;
+  font-family: Arial, sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  margin: 0;
+}
+
+.container {
+  width: 400px;
+  background: rgba(255,255,255,0.05);
+  padding: 20px;
+  border-radius: 14px;
+  text-align: center;
+  box-shadow: 0 0 30px rgba(255,255,255,0.1);
+}
+
+#text {
+  font-size: 18px;
+  margin: 20px 0;
+  line-height: 1.5;
+}
+
+textarea {
+  width: 100%;
+  height: 120px;
+  padding: 10px;
+  font-size: 16px;
+  border-radius: 8px;
+  border: none;
+}
+
+button {
+  margin-top: 15px;
+  width: 100%;
+  padding: 10px;
+  font-size: 16px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  background: #38bdf8;
+  font-weight: bold;
+}body {
+  background: #0f172a;
+  color: #fff;
+  font-family: Arial, sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  margin: 0;
+}
+
+.container {
+  width: 400px;
+  background: rgba(255,255,255,0.05);
+  padding: 20px;
+  border-radius: 14px;
+  text-align: center;
+  box-shadow: 0 0 30px rgba(255,255,255,0.1);
+}
+
+#text {
+  font-size: 18px;
+  margin: 20px 0;
+  line-height: 1.5;
+}
+
+textarea {
+  width: 100%;
+  height: 120px;
+  padding: 10px;
+  font-size: 16px;
+  border-radius: 8px;
+  border: none;
+}
+
+button {
+  margin-top: 15px;
+  width: 100%;
+  padding: 10px;
+  font-size: 16px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  background: #38bdf8;
+  font-weight: bold;
+}
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h2>⌨️ Typing Speed Test</h2>
+
+  <p id="text"></p>
+
+  <textarea id="inputBox" placeholder="Start typing here..." disabled></textarea>
+
+  <div class="info">
+    <p>Time: <span id="time">60</span> sec</p>
+    <p>WPM: <span id="wpm">0</span></p>
+  </div>
+
+  <button id="startBtn">Start Test</button>
+</div>
+
+<script>
+const text = document.getElementById("text");
+const inputBox = document.getElementById("inputBox");
+const startBtn = document.getElementById("startBtn");
+const timeDisplay = document.getElementById("time");
+const wpmDisplay = document.getElementById("wpm");
+
+const sentences = [
+  "Dream big and dare to fail.",
+  "Success is the sum of small efforts repeated daily.",
+  "Stay focused and never give up.",
+  "The best way to predict the future is to create it."
+];
+
+let time = 60;
+let timer = null;
+let wordCount = 0;
+
+startBtn.onclick = () => {
+  text.innerText = sentences[Math.floor(Math.random() * sentences.length)];
+  inputBox.value = "";
+  inputBox.disabled = false;
+  inputBox.focus();
+  time = 60;
+  wordCount = 0;
+  timeDisplay.innerText = time;
+  wpmDisplay.innerText = 0;
+
+  if (timer !== null) clearInterval(timer);
+
+  timer = setInterval(() => {
+    time--;
+    timeDisplay.innerText = time;
+
+    if (time === 0) {
+      clearInterval(timer);
+      inputBox.disabled = true;
+      calculateWPM();
+    }
+  }, 1000);
+};
+
+inputBox.oninput = () => {
+  wordCount = inputBox.value.trim().split(" ").length;
+};
+
+function calculateWPM() {
+  let wpm = wordCount;
+  wpmDisplay.innerText = wpm;
+}
+</script>
+</body>
+</html>

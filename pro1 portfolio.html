@@ -1,0 +1,240 @@
+<!doctype html>
+
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Portfolio</title>
+  <meta name="description" content="Portfolio of Your Name — web developer / designer / data scientist" />  <!-- Simple modern styling (replace colors & fonts as you like) -->  <style>
+    :root{
+      --bg:#0f1724; --card:#0b1220; --muted:#94a3b8; --accent:#7c3aed;
+      --glass: rgba(255,255,255,0.04);
+      --maxw:1100px;
+      --radius:14px;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;background:linear-gradient(180deg,#071127 0%, #071a2b 100%);color:#e6eef8}
+    .wrap{max-width:var(--maxw);margin:32px auto;padding:28px}
+    header{display:flex;align-items:center;justify-content:space-between;gap:16px}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{width:52px;height:52px;border-radius:12px;background:linear-gradient(135deg,var(--accent),#06b6d4);display:flex;align-items:center;justify-content:center;font-weight:700}
+    h1{margin:0;font-size:clamp(20px,3vw,28px)}
+    nav a{color:var(--muted);text-decoration:none;margin-left:14px;font-weight:600}
+
+    .hero{display:grid;grid-template-columns:1fr 380px;gap:28px;margin-top:28px;align-items:center}
+    @media (max-width:880px){.hero{grid-template-columns:1fr}.hero-right{order:-1}}
+    .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border-radius:var(--radius);padding:22px;box-shadow:0 6px 30px rgba(2,6,23,0.6);}
+
+    .intro h2{font-size:clamp(28px,4vw,36px);margin:4px 0}
+    .intro p{color:var(--muted);line-height:1.6}
+    .cta{margin-top:18px;display:flex;gap:12px}
+    .btn{padding:10px 14px;border-radius:12px;border:0;cursor:pointer;font-weight:700}
+    .btn-primary{background:linear-gradient(90deg,var(--accent),#06b6d4);color:#051025}
+    .btn-ghost{background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--muted)}
+
+    .skills{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+    .skill{background:var(--glass);padding:8px 12px;border-radius:999px;font-weight:600;color:var(--muted);font-size:14px}
+
+    .projects{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:22px}
+    @media (max-width:800px){.projects{grid-template-columns:1fr}}
+    .proj{padding:16px;border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01))}
+    .proj h3{margin:6px 0}
+    .proj p{color:var(--muted);font-size:14px}
+    .proj .links{margin-top:12px;display:flex;gap:8px}
+    .chip{background:rgba(255,255,255,0.03);padding:6px 10px;border-radius:8px;font-size:13px;color:var(--muted)}
+
+    footer{margin-top:40px;padding-top:18px;border-top:1px dashed rgba(255,255,255,0.03);display:flex;justify-content:space-between;align-items:center}
+    .social{display:flex;gap:10px}
+    a.icon{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:10px;background:rgba(255,255,255,0.02);text-decoration:none;color:inherit}
+
+    /* contact card */
+    .contact-form{display:grid;gap:8px}
+    input,textarea{background:transparent;border:1px solid rgba(255,255,255,0.06);padding:10px;border-radius:10px;color:inherit}
+    textarea{min-height:120px;resize:vertical}
+
+    /* small helpers */
+    .muted{color:var(--muted)}
+    .right{display:flex;flex-direction:column;gap:12px}
+    .center{display:flex;align-items:center;justify-content:center}
+  </style></head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <div class="logo">k</div>
+        <div>
+          <div class="muted">Portfolio</div>
+          <h1>keerthana k— Web Developer</h1>
+        </div>
+      </div>
+      <nav>
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header><section class="hero">
+  <div class="intro card">
+    <div class="muted">Hi, my name is</div>
+    <h2>I'm keerthana — I build clean, accessible web experiences.</h2>
+    <p>I specialize in front-end development, creating responsive and performant websites and web apps. I enjoy turning complex problems into simple, beautiful interfaces.</p>
+
+    <div class="skills">
+      <span class="skill">HTML</span>
+      <span class="skill">CSS</span>
+      <span class="skill">JavaScript</span>
+      <span class="skill">React</span>
+      <span class="skill">Node.js</span>
+      <span class="skill">Python</span>
+    </div>
+
+    <div class="cta">
+      <a class="btn btn-primary" href="#projects">See projects</a>
+      <a class="btn btn-ghost" href="mailto:your.email@example.com">Email me</a>
+    </div>
+  </div>
+
+  <aside class="card hero-right right">
+    <div>
+      <div class="muted">Quick info</div>
+      <div style="margin-top:8px;font-weight:700">tirunelveli</div>
+      <div class="muted">tamilnadu, india</div>
+    </div>
+
+    <div>
+      <div style="margin-top:12px;font-weight:700">Resume</div>
+      <div class="muted">Add your resume as keerthana cv .pdf in the repo</div>
+      <div style="margin-top:8px">
+        <a class="btn btn-ghost" href="keerthana cv .pdf" target="_blank">Download resume</a>
+      </div>
+    </div>
+
+    <div>
+      <div style="margin-top:12px;font-weight:700">Contact</div>
+      <div class="muted">Email:keerthanayk359@gmail.com</div>
+      <div class="muted">Phone: +91 6379939023</div>
+    </div>
+  </aside>
+</section>
+
+<section id="projects" style="margin-top:26px">
+  <div style="display:flex;justify-content:space-between;align-items:end">
+    <h2 style="margin:0">Projects</h2>
+    <div class="muted">Featured work — click to open on GitHub or live demo</div>
+  </div>
+
+  <div class="projects">
+    <!-- Project 1 -->
+    <article class="proj card">
+      <h3>Project One</h3>
+      <p class="muted">A short description: Tic Toe Game .let's play</p>
+      <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap">
+        <span class="chip">html</span><span class="chip">css</span><span class="chip">JavaScript</span>
+      </div>
+      <div class="links">
+        <a class="icon" href="https://github.com/yourusername/project-one" target="_blank" title="GitHub">GH</a>
+        <a class="icon" href="xo1.html" target="_blank" title="Live demo">🔗</a>
+      </div>
+    </article>
+
+    <!-- Project 2 -->
+    <article class="proj card">
+      <h3>Project Two</h3>
+      <p class="muted">Short description: spotify playlist</p>
+      <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap">
+        <span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">JS</span>
+      </div>
+      <div class="links">
+        <a class="icon" href="https://github.com/yourusername/project-two" target="_blank" title="GitHub">GH</a>
+        <a class="icon" href="spo2.html" target="_blank" title="Live demo">🔗</a>
+      </div>
+    </article>
+
+    <!-- Project 3 -->
+    <article class="proj card">
+      <h3>Project Three</h3>
+      <p class="muted">color-palette.</p>
+      <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap">
+        <span class="chip">html</span><span class="chip">css</span><span class="chip">js</span>
+      </div>
+      <div class="links">
+        <a class="icon" href="https://github.com/yourusername/project-three" target="_blank" title="GitHub">GH</a>
+        <a class="icon" href="color.html" target="_blank" title="Live demo">🔗</a>
+      </div>
+    </article>
+
+    <!-- Project 4 -->
+    <article class="proj card">
+      <h3>Project Four</h3>
+      <p class="muted">A mobile-first project or UI clone. Mention deployment if any.</p>
+      <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap">
+        <span class="chip">html,css</span><span class="chip">js</span>
+      </div>
+      <div class="links">
+        <a class="icon" href="https://github.com/yourusername/project-four" target="_blank" title="GitHub">GH</a>
+        <a class="icon" href="typingspeed.html" target="_blank" title="Live demo">🔗</a>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section id="about" style="margin-top:28px">
+  <div class="card">
+    <h2>About me</h2>
+    <p class="muted">I'm a developer focused on building performant web apps and accessible UI. I like writing maintainable code, testing, and learning new tools. When I'm not coding, I sketch UI ideas and read about product design.</p>
+
+    <h3 style="margin-top:18px">Skills & tools</h3>
+    <div class="skills" style="margin-top:8px">
+      <span class="skill">JavaScript (ES6+)</span>
+      <span class="skill">React</span>
+      <span class="skill">Next.js</span>
+      <span class="skill">TypeScript</span>
+      <span class="skill">Node.js</span>
+      <span class="skill">Postgres</span>
+    </div>
+  </div>
+</section>
+
+<section id="contact" style="margin-top:28px">
+  <div class="card">
+    <h2>Contact</h2>
+    <p class="muted">Want to work together or ask a question? Send a message — or email me directly.</p>
+
+    <form class="contact-form" onsubmit="handleSubmit(event)">
+      <input id="name" placeholder="Your name" required />
+      <input id="email" type="email" placeholder="Your email" required />
+      <textarea id="message" placeholder="Your message" required></textarea>
+      <div style="display:flex;gap:10px;justify-content:flex-end">
+        <button class="btn btn-primary" type="submit">Send message</button>
+        <a class="btn btn-ghost" href="mailto:your.email@example.com">Email me</a>
+      </div>
+    </form>
+
+  </div>
+</section>
+
+<footer>
+  <div class="muted">Made with ♥ — Your Name</div>
+  <div class="social">
+    <a class="icon" href="https://github.com/yourusername" target="_blank" title="GitHub">GH</a>
+    <a class="icon" href="https://www.linkedin.com/in/yourprofile" target="_blank" title="LinkedIn">in</a>
+    <a class="icon" href="https://twitter.com/yourhandle" target="_blank" title="Twitter">tw</a>
+  </div>
+</footer>
+
+  </div>  <script>
+    // Replace with your own analytics or remove
+    function handleSubmit(e){
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const message = document.getElementById('message').value.trim();
+
+      if(!name||!email||!message){alert('Please fill all fields');return}
+
+      // TODO: integrate with Formspree, Netlify Forms, or send via mailto
+      const mailto = `mailto:your.email@example.com?subject=${encodeURIComponent('Portfolio contact from '+name)}&body=${encodeURIComponent(message+'\n\n— '+name+' | '+email)}`;
+      window.location.href = mailto;
+    }
+  </script></body>
+</html>
